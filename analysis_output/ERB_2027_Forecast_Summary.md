@@ -56,7 +56,7 @@ Five candidate models were trained and compared using **RMSE** (Root Mean Square
 
 ## Step 4: Forecast Visualisation
 
-[2027 Ensemble Forecast Chart](<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/08_forecast_2027_ensemble_fan.png" width="100%" height="100%" ></a>)
+2027 Ensemble Forecast Chart<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/08_forecast_2027_ensemble_fan.png" width="100%" height="100%" ></a>
 
 ---
 
