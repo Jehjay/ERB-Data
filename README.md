@@ -6,19 +6,7 @@
   <li> To build an Interactive web app to visualise results and Comprehensive Analysis.</li>
 </ul>
 
-<h2> <i>Results</i> </h2>		
-<!--<ol>  
-<li> What are the different petroleum products recorded in the data set?</li>
-<li> How does the price change throughout the year (yearly trend) for each product?</li>
-<li> What patterns do you notice over the 4 years?</li>
-<li> How would you advise a government's national planning, energy, transportation, and finance departments to plan and set the prices ahead of time for either 3 months, 4 months, or six months or another alternative approach? Give factual and relevant logistical and economic reasons. Compare that to the current setup of monthly pump price reviews. </li>
-<li> What is the average price for each product? </li>
-<li> Are there correlations between different product prices? </li>
-<li> What factors affect the price of petroleum products, and how do you recommend mitigating and planning for these? </li>
-<li> How does the price of petroleum products in Zambia compare with those in other southern African countries? </li>
-<li> Which businesses are most likely to be affected, how are they likely to be affected, and how can they mitigate and plan? </li>
-<li>What is the overall impact of the monthly petroleum products price review on Zambia's economy in the short and long term? </li>
-</ol>--!>
+<h2> <i>Results</i> </h2>	
 
 # Zambia Petroleum Products Price Analysis (2012–2026)
 
@@ -272,6 +260,8 @@ Five candidate models were trained and compared using **RMSE** (Root Mean Square
 2. **Macro sensitivity rules everything:** Because these are univariate time-series projections, **external shocks dominate short-term variance**. A ±15% simultaneous shift in ZMW/USD and Platts crude instantly moves prices toward the **Adverse (`K39–K41/L`)** or ** Favourable (`K30–K32/L`)** bands. Use the live **Stress-Test Slider** inside the Interactive Web App (`web_app/index.html`) to model custom 2027 shock scenarios.
 3. **Budgeting benchmark:** For corporate fleets, mines, and government budgets, **plan 2027 fuel lines at K34–K36/L base**, with a **K39–K41/L contingency stress envelope** for Diesel and Jet A-1.
 4. **Structural upside buffer:** Sustained **TAZAMA Open Access pipeline** efficiency and lower global crude benchmarks remain the strongest downward price anchors for 2027.
+
+---
 
 **Source Basis:** Official Energy Regulation Board (ERB) Zambia dataset [ERB Statistics](https://www.erb.org.zm/statistics/) and [ERB Petroleum Data](https://www.erb.org.zm/petroleum/), Bank of Zambia / ZamStats / World Bank / AfDB macroeconomic indicators, and GlobalPetrolPrices SADC benchmarks (Dec 2026).
 
