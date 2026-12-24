@@ -44,12 +44,12 @@ Across the ERB pricing workbook and 2023 Statistical Bulletin, **8 petroleum pro
 | **Bitumen** | Yes (Apr 2014–Dec 2021) | No | Road construction feedstock; pricing discontinued after INDENI stopped refining. |
 | *(Avgas — Stat Bulletin only)* | No | No | 0.05% of volume (light piston aircraft); tracked in consumption stats, not uniform pump price sheets. |
 
-![2023 Sectoral Consumption](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/09_sector_consumption_2023.png)
+2023 Sectoral Consumption<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/09_sector_consumption_2023.png" width="100%" height="100%" ></a>
 
 ---
 
 ### Q2. How does the price change throughout the year (yearly & seasonal trend)?
-Using classical **2×12 centered moving-average multiplicative decomposition** over the 2022–2026 monthly-review era (`Seasonal Index > 1.00` = historically above trend):
+Using classical **2×12 centred moving-average multiplicative decomposition** over the 2022–2026 monthly-review era (`Seasonal Index > 1.00` = historically above trend):
 
 | Calendar Month | Petrol SI | Petrol Avg (K/L) | Diesel SI | Diesel Avg (K/L) | Kerosene SI | Jet A-1 SI | Seasonal Pattern |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -68,7 +68,7 @@ Using classical **2×12 centered moving-average multiplicative decomposition** o
 
 **Key takeaway:** Prices exhibit a repeatable **mid-year dip (July–September)** and **Q1/late-Q4 crests (Feb, Apr–May, Dec)**. Note that the **2026 Middle East oil shock (Apr–May 2026)** amplified Q2 seasonal indices for Diesel, Kerosene, and Jet A-1.
 
-![Seasonal Indices](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/03_seasonal_indices_monthly_pattern.png)
+Seasonal Indices<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/03_seasonal_indices_monthly_pattern.png" width="100%" height="100%" ></a>
 
 ---
 
@@ -87,10 +87,12 @@ The single largest pattern in the entire dataset is the **January 2022 structura
 - **2023 (FX Pressure & INDENI Shift):** Petrol averaged K27.48 (+16.5%), Diesel K26.64 (+8.3%); Kerosene was held flat Sep 2023–Apr 2024 at K20.44.
 - **2024 (El Niño Drought Peak):** Petrol peaked at **K35.56/L** (May–Jun 2024), averaging K32.93/L; Diesel averaged K30.10/L with low CV (4.06%).
 - **2025 (TAZAMA Open Access Relief):** Kwacha appreciation (K27.06 → K24.03/US$ in June 2025) and TAZAMA Open Access pipeline launch (Apr 2025) pushed Diesel down to **K23.13/L** in Jul–Aug 2025 and Petrol to K28.00/L.
-- **2026 (Extreme Policy & Geopolitical Shock):** Middle East conflict spiked Diesel to $200.19/bbl in May 2026. Government suspended **Excise Duty & zero-rated VAT (Apr–Sep/Nov 2026)**, holding Petrol near K27.15/L while Diesel surged +28.09% in April alone. On **1 Dec 2026**, **16% VAT returned**, driving Diesel to an all-time record **K38.18/L** and Petrol to K34.63/L.
+- **2026 (Extreme Policy & Geopolitical Shock):** Middle East conflict spiked Diesel to $200.19/bbl in May 2026. The Government suspended **Excise Duty & zero-rated VAT (Apr–Sep/Nov 2026)**, holding Petrol near K27.15/L while Diesel surged +28.09% in April alone. On **1 Dec 2026**, **16% VAT returned**, driving Diesel to an all-time record **K38.18/L** and Petrol to K34.63/L.
 
-![15-Year Retail Prices](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/01_retail_prices_15yr_2012_2026.png)
-![Monthly Era 2022-2026](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/02_monthly_era_2022_2026.png)
+15-Year Retail PricesSeasonal Indices<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/01_retail_prices_15yr_2012_2026.png" width="100%" height="100%" ></a>
+
+Monthly Era 2022-2026<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/02_monthly_era_2022_2026.png" width="100%" height="100%" ></a>
+
 
 ---
 
@@ -108,17 +110,17 @@ We ran an exact **2022–2026 historical backtest** simulating what fixed rollin
 
 > [!WARNING]
 > **Why unhedged 3-, 4-, or 6-month fixed prices backfire in Zambia:**
-> - **Fiscal risk (Ministry of Finance):** Locking prices for 3–6 months during FX depreciation or global oil shocks would create **K7.0B–K11.3B** in arrears/subsidy liabilities — directly jeopardizing IMF ECF debt-sustainability targets and recreating the pre-2022 subsidy crisis.
-> - **Cliff-edge paradox:** Under 3-month rolling, Diesel's worst single jump actually **worsens** from `28.09%` to **`31.59%`** because deferred monthly shocks compress into a single sudden correction.
+> - **Fiscal risk (Ministry of Finance):** Locking prices for 3–6 months during FX depreciation or global oil shocks would create **K7.0B–K11.3B** in arrears/subsidy liabilities — directly jeopardising IMF ECF debt-sustainability targets and recreating the pre-2022 subsidy crisis.
+> - **Cliff-edge paradox:** Under the 3-month rolling average, Diesel's worst single jump actually **worsens** from `28.09%` to **`31.59%`** because deferred monthly shocks compress into a single sudden correction.
 > - **Supply/logistics risk (Energy & Transport):** OMCs import fuel in USD on short cargo cycles; uncompensated local-currency price freezes trigger hoarding, cross-border smuggling, and forecourt stock-outs.
 
 **Recommended Alternative — Dual-Track Hybrid Framework:**
-1. **Widen ERB's trigger band from ±2.5% to ±5.0%–±7.5%** backed by a **ring-fenced K1.0B–K1.5B Fuel Price Stabilization Reserve** (funded during windfall oil dips rather than Treasury debt). Cuts revisions by **~55%** with tiny tracking error (`K0.22–K0.62/L`).
-2. **Publish a Quarterly Indicative Guidance Band** (low/base/high) jointly by Finance, Energy & ERB so transport fleets, miners, and farmers can budget ahead without legally locking the pump price.
+1. **Widen ERB's trigger band from ±2.5% to ±5.0%–±7.5%** backed by a **ring-fenced K1.0B–K1.5B Fuel Price Stabilisation Reserve** (funded during windfall oil dips rather than Treasury debt). Cuts revisions by **~55%** with tiny tracking error (`K0.22–K0.62/L`).
+2. **Publish a Quarterly Indicative Guidance Band** (low/base/high) jointly by Finance, Energy & ERB, so transport fleets, miners, and farmers can budget ahead without legally locking the pump price.
 3. **Rule-based automatic fiscal circuit-breaker:** Pre-legislate temporary Excise Duty caps (instead of ad-hoc emergency VAT waivers) when international benchmarks exceed threshold bands.
 4. **Structural cost reduction:** Scale TAZAMA Open Access pipeline throughput (beyond 3.6M L/day) and expand Strategic Fuel Reserves to **≥30–45 days cover**.
 
-![Policy Simulation](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/07_policy_simulation_diesel.png)
+Policy Simulation<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/07_policy_simulation_diesel.png" width="100%" height="100%" ></a>
 
 ---
 
@@ -158,23 +160,21 @@ Because raw price **levels** share a common long-run inflation/FX trend (inflati
 | **Petrol ↔ Jet A-1** | 0.641 | 0.572 | 0.842 | Rank co-movement strong; magnitude diverges during shocks |
 | **Petrol ↔ Kerosene** | 0.656 | 0.563 | 0.739 | Weakest linear return link (different tax treatments) |
 
-![Correlation Heatmaps](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/04_correlation_heatmap_returns.png)
-
+Correlation Heatmaps<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/04_correlation_heatmap_returns.png" width="100%" height="100%" ></a>
 ---
 
 ### Q7. What factors affect petroleum prices, and how to mitigate them?
 Verified from ERB 2026 Pump Price Build-Up PDFs and Press Releases:
 1. **International refined product prices (Platts benchmarks):** Dominant driver (~65–80% of landed wholesale cost). Middle East conflict drove Diesel from `$84.74/bbl` to `$200.19/bbl` in Apr–May 2026.
-2. **ZMW/USD Exchange Rate:** Because Zambia imports 100% of refined products in USD, every **3% Kwacha depreciation** offsets ~3% of international oil relief (explicitly demonstrated in **Dec 2026**, where Kwacha fell `K20.55 → K21.22/US$`).
+2. **ZMW/USD Exchange Rate:** Because Zambia imports 100% of refined products in USD, every **3% Kwacha depreciation** offsets ~3% of international oil relief (explicitly demonstrated in **Dec 2026**, when the Kwacha fell `K20.55 → K21.22/US$`).
 3. **Domestic Tax Policy (VAT & Excise Duty):** In Jan/Mar 2026, Excise Duty (`K2.34/L` Petrol, `K0.75/L` Diesel) + 16% VAT (`K3.21–K4.13/L`) accounted for **17%–22%** of the pump price. Suspending both Apr–Sep 2026 insulated consumers; reinstating 16% VAT on **1 Dec 2026** instantly lifted pump prices.
 4. **Logistics & BPS / TAZAMA Premiums:** Landlocked import parity costs (transport, Ndola Fuel Terminal `K0.06/L`, marking `K0.20/L`, ERB `0.7%`, Strategic Reserves Fund `K0.15/L`). Upgrading **TAZAMA Open Access** (Apr 2025) cut Diesel import premiums significantly.
 5. **Regulated OMC & Dealer Margins:** Increased in 2026 from `K2.25 + K1.63 = K3.88/L` (Jan–Mar) to `K2.68 + K2.03 = K4.71/L` (Jun–Oct).
 
-![2026 Pump Price Build-Up](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/05_price_buildup_2026_stacked.png)
-
+2026 Pump Price Build-Up<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/05_price_buildup_2026_stacked.png" width="100%" height="100%" ></a>
 ---
 
-### Q8. How do Zambia's prices compare with other Southern African (SADC) countries?
+### Q8. How do Zambia's prices compare with those of other Southern African (SADC) countries?
 Based on **GlobalPetrolPrices.com** and **ERB Zambia** (December 2026, USD/Litre):
 
 | Country | Market Structure | Petrol (USD/L) | Diesel (USD/L) | Position vs Zambia |
@@ -191,17 +191,16 @@ Based on **GlobalPetrolPrices.com** and **ERB Zambia** (December 2026, USD/Litre
 
 **Key takeaway:** Zambia is **remarkably competitive for a landlocked economy** — lower Diesel than coastal South Africa (`$1.88`) and Mozambique (`$1.82`), far below Zimbabwe and Malawi, and close to SACU peers.
 
-![SADC Regional Comparison](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/06_sadc_regional_comparison_dec2026.png)
-
+SADC Regional Comparison<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/06_sadc_regional_comparison_dec2026.png" width="100%" height="100%" ></a>
 ---
 
 ### Q9. Which businesses are most affected, how, and how can they mitigate?
 Grounded directly in ERB 2023 sectoral consumption (`statBullet2023.pdf`, Table 9):
 - **Mining & Quarrying (32.8% of Diesel, 92.7% of HFO):** Heavy haulage and standby generation during hydro shortfalls. *Mitigation:* USD revenue natural hedge, TAZAMA bulk contracts, hybrid solar-thermal power, fleet telematics.
-- **Road Freight & Logistics (commercial Diesel):** Fuel represents ~30–45% of operating cost; fixed haulage contracts compress margins. *Mitigation:* Fuel Adjustment Factor (FAF) contract indexation, route optimization, rail shift.
+- **Road Freight & Logistics (commercial Diesel):** Fuel represents ~30–45% of operating cost; fixed haulage contracts compress margins. *Mitigation:* Fuel Adjustment Factor (FAF) contract indexation, route optimisation, rail shift.
 - **Agriculture & Agro-Processing:** Planting/harvest diesel exposure transmits directly into mealie-meal inflation. *Mitigation:* Bulk pre-buying ahead of Q4/Q1 peaks, solar irrigation, minimum-tillage farming.
 - **Public Transit, SMEs & Households (95.9% of Petrol, 91.9% of Kerosene):** Fare-setting lag and margin squeeze. *Mitigation:* Transparent fare bands, LPG/solar adoption for heating & backup.
-- **Aviation & Tourism (100% of Jet A-1):** Apr–May 2026 Jet A-1 surge (`+55%`) directly raises route operating costs. *Mitigation:* Dynamic fuel surcharges and regional tankering optimization.
+- **Aviation & Tourism (100% of Jet A-1):** Apr–May 2026 Jet A-1 surge (`+55%`) directly raises route operating costs. *Mitigation:* Dynamic fuel surcharges and regional tankering optimisation.
 
 ---
 
