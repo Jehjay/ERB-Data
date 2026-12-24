@@ -21,35 +21,6 @@
 </ol>--!>
 
 # Zambia Petroleum Products Price Analysis (2012–2026)
-**Source Basis:** Official Energy Regulation Board (ERB) Zambia dataset (`PUMP AND WHOLESALE PRICES 2012-2026.xlsx`), ERB Pump Price Review Notices (2022–Dec 2026), ERB Uniform Pump Price Build-Up PDFs (2024–Oct 2026), ERB 2023 Annual Statistical Bulletin (`statBullet2023.pdf`), Bank of Zambia / ZamStats / World Bank / AfDB macroeconomic indicators, and GlobalPetrolPrices SADC benchmarks (Dec 2026).
-
-> [!IMPORTANT]
-> **Key Assumption Corrections & Data Transparency**
-> 1. **Dataset span is 15 years, not 4 years — and the monthly review era is 5 years:** The workbook spans **January 2012 – December 2026** (180 monthly retail observations after appending official ERB Nov & Dec 2026 press releases; 178 monthly wholesale observations ending Oct 2026). Zambia's monthly pump price review regime has run for **5 full years (Jan 2022 – Dec 2026, n = 60 months)**, not 4 years. Both exact 4-year windows (`2022–2025` and `2023–2026`) plus the full 5-year and 15-year eras are reported below.
-> 2. **External Google Docs / Google Sheets note:** The provided Google Docs/Sheets plugin CLIs (`gdocs`, `gsheets`) could not run in this session due to a missing/mismatched pinned CLI binary, and the Google Doc ID (`1kKC1Y9gOUSqlQlI5zwBhvgCk357`) appears truncated. All analysis here uses verified local ERB files and verified public sources — nothing was assumed or fabricated.
-> 3. **2026 template anomaly discovered:** In ERB's published 2025–2026 Uniform Pump Price Build-Up PDFs, certain intermediate rows (*Ex Fuel Depot*, *ERB Fees*, and *VAT*) appear transposed between the Petrol and Diesel columns, while the final *Uniform Pump Price* reconciles accurately. Corrected component totals are used throughout this report.
-
----
-
-## Step 1 & 2: Data Structure, Cleaning & Audit Summary
-
-Raw records in `PUMP AND WHOLESALE PRICES 2012-2026.xlsx` contained **2 sheets**:
-- `Wholesale Prices` (`A1:L190`): Year, Month, Petrol, Diesel, Kerosene, Jet A-1, HFO, LPG, Bitumen, Low Sulphur Gas oil (LSG). Ends **October 2026**.
-- `Retail Prices ` (`A1:G187`): Year, Month, Petrol, Diesel, Kerosene, Jet A-1 (from Oct 2022), LSG (from Dec 2014). Ends **October 2026**.
-
-**Cleaning & restructuring produced 22 logged audit actions** (saved in `analysis_output/data_audit_log.csv`), including:
-- **Decimal typo fixed:** Wholesale `2018-02` Diesel recorded `73.99` (adjacent months `7.40` / `8.18`) → corrected to `7.40` (pre-revision duplicate row).
-- **Single-digit typo fixed:** Wholesale `2025-01` Kerosene recorded `16.1876` (Dec 2024 was `26.1876`; Jan 2025 ERB notice confirmed Kerosene retail unchanged at `K28.67`) → corrected to `26.1876`.
-- **Copy-paste errors nulled:** Wholesale `2026-08` and `2026-09` HFO, LPG, and Bitumen recorded `20.20` (matching July 2026 Petrol wholesale) → set to `NULL`.
-- **Anomalous drop flagged:** Wholesale `2022-10` Petrol shows `13.80` while Retail rose `21.54 → 22.74` (flagged for verification against October 2022 PDF).
-- **14 mid-month revision duplicates deduplicated:** Kept the end-of-month active revised price for strict 1-row-per-month time-series continuity.
-- **2 missing months appended from official PDFs:** **November 2026** (`CurrentFuelPumpPricesNovember2026.pdf`) and **December 2026** (`CurrentFuelPumpPrices.pdf`, dated 30 Nov 2026).
-
-Cleaned outputs: `analysis_output/cleaned_retail_prices_2012_2026.csv` and `cleaned_wholesale_prices_2012_2026.csv`.
-
----
-
-## Step 3: Answers to All 10 Questions
 
 ### Q1. What are the different petroleum products recorded in the dataset?
 Across the ERB pricing workbook and 2023 Statistical Bulletin, **8 petroleum products** are recorded in wholesale/production tables and **5 products** in national retail pump pricing:
@@ -259,7 +230,7 @@ Five candidate models were trained and compared using **RMSE** (Root Mean Square
 
 ---
 
-## Step 3: 2027 Ensemble Forecast Summary (ZMW / Litre)
+## 2027 Ensemble Forecast Summary (ZMW / Litre)
 
 | Product | Dec 2026 Actual | **2027 Ensemble Avg** | **Dec 2027 Forecast** | Favorable Avg (−11%) | Adverse Avg (+16%) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -295,20 +266,16 @@ Five candidate models were trained and compared using **RMSE** (Root Mean Square
 
 ---
 
-## Step 5: Key Planning Takeaways, Risks & Caveats
+## Key Planning Takeaways, Risks & Caveats
 
 1. **Moderation then seasonal lift:** After December 2026's tax-driven peak (`K38.18` Diesel, `K34.63` Petrol), the ensemble expects partial **mean reversion in Q1–Q3 2027** (assuming Middle East supply shocks ease and no further tax hikes), followed by a **Q4 2027 seasonal climb** toward `K35.44–K36.73/L`.
 2. **Macro sensitivity rules everything:** Because these are univariate time-series projections, **external shocks dominate short-term variance**. A ±15% simultaneous shift in ZMW/USD and Platts crude instantly moves prices toward the **Adverse (`K39–K41/L`)** or ** Favourable (`K30–K32/L`)** bands. Use the live **Stress-Test Slider** inside the Interactive Web App (`web_app/index.html`) to model custom 2027 shock scenarios.
 3. **Budgeting benchmark:** For corporate fleets, mines, and government budgets, **plan 2027 fuel lines at K34–K36/L base**, with a **K39–K41/L contingency stress envelope** for Diesel and Jet A-1.
 4. **Structural upside buffer:** Sustained **TAZAMA Open Access pipeline** efficiency and lower global crude benchmarks remain the strongest downward price anchors for 2027.
 
+**Source Basis:** Official Energy Regulation Board (ERB) Zambia dataset [ERB Statistics](https://www.erb.org.zm/statistics/) and [ERB Petroleum Data](https://www.erb.org.zm/petroleum/), Bank of Zambia / ZamStats / World Bank / AfDB macroeconomic indicators, and GlobalPetrolPrices SADC benchmarks (Dec 2026).
 
-<h2> <i>Data</i> </h2>	
-❖ Non-preprocessed dataset sourced from:
-<ul>
-</li>[ERB Statistics](https://www.erb.org.zm/statistics/)</li>
-<li>[ERB Petroluem Data](https://www.erb.org.zm/petroleum/)</li>
-</ul>
+---
 
 <h2> <i>Work Flow</i> </h2>	
 STEPS 1
