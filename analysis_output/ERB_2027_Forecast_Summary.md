@@ -20,7 +20,7 @@ Five candidate models were trained and compared using **RMSE** (Root Mean Square
 | **Jet A-1** | K6.75 | K7.06 | K6.82 | K5.58 | **K4.48** | Log-Linear AR(1) |
 
 > [!NOTE]
-> **Why inverse-RMSE ensemble weighting works best:** No single model dominates every product across policy regime shifts (e.g., Petrol's 2026 tax hold favored Damped Holt, whereas un-cushioned middle distillates favored mean-reverting AR(1) & Seasonal OLS). Weighting the four statistical models inversely by their 2026 backtest RMSE reduces single-model specification risk.
+> **Why inverse-RMSE ensemble weighting works best:** No single model dominates every product across policy regime shifts (e.g., Petrol's 2026 tax hold favoured Damped Holt, whereas uncushioned middle distillates favoured mean-reverting AR(1) & Seasonal OLS). Weighting the four statistical models inversely by their 2026 backtest RMSE reduces single-model specification risk.
 
 ---
 
@@ -54,15 +54,15 @@ Five candidate models were trained and compared using **RMSE** (Root Mean Square
 
 ---
 
-## Step 4: Forecast Visualization
+## Step 4: Forecast Visualisation
 
-![2027 Ensemble Forecast Fan Chart](C:/Users/dell/.gemini/antigravity/brain/d6ca85ab-986f-4c63-9be5-69dc27b54823/charts/08_forecast_2027_ensemble_fan.png)
+![2027 Ensemble Forecast Fan Chart](<a href="" target="_blank"><img src="https://github.com/Jehjay/ERB-Data/blob/main/analysis_output/charts/08_forecast_2027_ensemble_fan.png" width="100%" height="100%" ></a>)
 
 ---
 
 ## Step 5: Key Planning Takeaways, Risks & Caveats
 
 1. **Moderation then seasonal lift:** After December 2026's tax-driven peak (`K38.18` Diesel, `K34.63` Petrol), the ensemble expects partial **mean reversion in Q1–Q3 2027** (assuming Middle East supply shocks ease and no further tax hikes), followed by a **Q4 2027 seasonal climb** toward `K35.44–K36.73/L`.
-2. **Macro sensitivity rules everything:** Because these are univariate time-series projections, **external shocks dominate short-term variance**. A ±15% simultaneous shift in ZMW/USD and Platts crude instantly moves prices toward the **Adverse (`K39–K41/L`)** or **Favorable (`K30–K32/L`)** bands. Use the live **Stress-Test Slider** inside the Interactive Web App (`web_app/index.html`) to model custom 2027 shock scenarios.
+2. **Macro sensitivity rules everything:** Because these are univariate time-series projections, **external shocks dominate short-term variance**. A ±15% simultaneous shift in ZMW/USD and Platts crude instantly moves prices toward the **Adverse (`K39–K41/L`)** or ** Favourable (`K30–K32/L`)** bands. Use the live **Stress-Test Slider** inside the Interactive Web App (`web_app/index.html`) to model custom 2027 shock scenarios.
 3. **Budgeting benchmark:** For corporate fleets, mines, and government budgets, **plan 2027 fuel lines at K34–K36/L base**, with a **K39–K41/L contingency stress envelope** for Diesel and Jet A-1.
 4. **Structural upside buffer:** Sustained **TAZAMA Open Access pipeline** efficiency and lower global crude benchmarks remain the strongest downward price anchors for 2027.
