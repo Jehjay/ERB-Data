@@ -1,8 +1,8 @@
-# Zambia's Energy Regulation Board Comprehensive Data Analysis
+# Zambia's Energy Regulation Board Petroleum Price Comprehensive Data Analysis
 
 <h2> <i>Aim</i> </h2>		
 <ul>
-  <li> To conduct a Comprehensive Analysis of Zambia's Energy Regulation Board Petroleum Data from 2012 to 2026 and make forecasts.</li>
+  <li> To conduct a Comprehensive Analysis of Zambia's Energy Regulation Board Petroleum Price Data from 2012 to 2026 and make forecasts.</li>
   <li> To build an Interactive web app to visualise results and Comprehensive Analysis.</li>
 </ul>
 
