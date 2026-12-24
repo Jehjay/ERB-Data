@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zambia ERB Petroleum Price Analytics &amp; 2027 Forecast Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">ERB</div>
+      <div>
+        <h1>Zambia Fuel Analytics</h1>
+        <span>2012–2026 &amp; 2027 Forecast</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-btn active" data-tab="overview"><span class="nav-ico">&#9635;</span> Executive Overview</button>
+      <button class="nav-btn" data-tab="stats"><span class="nav-ico">&#931;</span> Statistical Analysis</button>
+      <button class="nav-btn" data-tab="buildup"><span class="nav-ico">&#9776;</span> Build-Up &amp; Drivers</button>
+      <button class="nav-btn" data-tab="policy"><span class="nav-ico">&#9878;</span> Policy Simulator (Q4)</button>
+      <button class="nav-btn" data-tab="forecast"><span class="nav-ico">&#8599;</span> 2027 Forecast Studio</button>
+      <button class="nav-btn" data-tab="regional"><span class="nav-ico">&#9678;</span> SADC &amp; Economy (Q8–10)</button>
+      <button class="nav-btn" data-tab="data"><span class="nav-ico">&#9638;</span> Data &amp; Audit Log</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-btn" id="themeToggle">&#9790; Switch Dark / Light</button>
+      <div>Data: ERB Zambia Official XLSX + 2022–2026 Notices &amp; Build-Ups</div>
+      <div style="margin-top:4px;opacity:0.75;">100% Offline • Zero External CDNs</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="topbar">
+        <div>
+          <h2>Zambia Petroleum Pricing Dashboard (2012–2026)</h2>
+          <p>Empirical analysis of Energy Regulation Board (ERB) national uniform pump &amp; wholesale prices — updated through December 2026.</p>
+        </div>
+        <div class="pill-row">
+          <span class="badge ok">Verified Primary Data</span>
+          <span class="badge warn">180 Retail Months</span>
+          <span class="badge">22 Audit Items Logged</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Key Assumption Corrections:</strong> (1) The dataset covers <strong>15 years (Jan 2012–Dec 2026)</strong>, and Zambia's monthly pump price review era has now run for <strong>5 full years (Jan 2022–Dec 2026, 60 months)</strong> — not 4 years. Both 4-year windows (2022–2025 &amp; 2023–2026) and the full 5-year / 15-year eras are available interactively below. (2) Two missing XLSX months (<strong>Nov &amp; Dec 2026</strong>) were verified and appended directly from official ERB press releases, capturing the <strong>16% VAT reinstatement on 1 Dec 2026</strong>.
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Historical Pump &amp; Wholesale Price Trajectory</div>
+            <div class="card-sub">Hover over the chart for exact monthly values (ZMW/Litre). Toggle market, timeframe, and products dynamically.</div>
+          </div>
+          <div class="controls">
+            <select id="ovMarket">
+              <option value="retail">Retail Pump Prices</option>
+              <option value="wholesale">Wholesale Prices (to OMC)</option>
+            </select>
+            <select id="ovWindow">
+              <option value="2022-2026">Monthly Era (2022–2026)</option>
+              <option value="2012-2026">Full 15 Years (2012–2026)</option>
+              <option value="2022-2025">4-Year (2022–2025)</option>
+              <option value="2023-2026">Latest 4-Year (2023–2026)</option>
+              <option value="2012-2021">Pre-Reform (2012–2021)</option>
+            </select>
+          </div>
+        </div>
+        <div class="controls" id="ovProductToggles" style="margin-bottom:12px;"></div>
+        <div class="chart-wrap" id="ovChart"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="insight-card">
+          <h4>&#9889; Structural Break (Q3)</h4>
+          <p>Price revisions surged from <strong>1.6/year</strong> (2012–2021, 16 revisions in 10 years) to <strong>8.8–9.2/year</strong> (2022–2026, 44–46 revisions in 5 years). Annualized volatility jumped from 20.5% to 25.8% (Petrol) and 22.1% to 30.7% (Diesel).</p>
+        </div>
+        <div class="insight-card">
+          <h4>&#128200; Why Dec 2026 Spiked (Q7)</h4>
+          <p>Even as global Petrol dropped from <strong>$121.08 to $82.31/bbl</strong> and Diesel from <strong>$153.08 to $126.95/bbl</strong>, Kwacha depreciation (K20.55 → K21.22/US$) plus <strong>16% VAT reinstatement</strong> pushed pump prices up K1.57–K3.73/L.</p>
+        </div>
+        <div class="insight-card">
+          <h4>&#9878; Optimal Policy Finding (Q4)</h4>
+          <p>Fixed 3–6 month rolling caps require <strong>K7.0B–K11.3B</strong> in peak stabilization deficits (2022–2026 backtest). A <strong>±5% to ±7.5% Deadband Trigger</strong> cuts revisions up to 55% with only ~K1.0B–K1.3B peak buffer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STATISTICAL ANALYSIS -->
+    <section class="tab-panel" id="tab-stats">
+      <div class="topbar">
+        <div>
+          <h2>Statistical Analysis &amp; Time-Series Diagnostics</h2>
+          <p>Parametric &amp; non-parametric metrics, Mann-Kendall trend tests, autocorrelation, seasonality, and true return correlations.</p>
+        </div>
+        <div class="controls">
+          <select id="stRegime">
+            <option value="stats22_26">Monthly Era (2022–2026, n=60)</option>
+            <option value="stats23_26">Latest 4-Yr (2023–2026, n=48)</option>
+            <option value="stats22_25">4-Yr Window (2022–2025, n=48)</option>
+            <option value="statsFull">Full 15-Yr (2012–2026, n=180)</option>
+            <option value="statsPre22">Pre-Reform (2012–2021, n=120)</option>
+            <option value="statsWs22_26">Wholesale (2022–2026)</option>
+            <option value="statsWsFull">Wholesale Full (2012–2026)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Comprehensive Descriptive &amp; Inferential Statistics Table</div>
+            <div class="card-sub">All prices in ZMW/Litre (HFO, LPG, Bitumen in Wholesale are ZMW/Kg or L per ERB sheet).</div>
+          </div>
+          <button class="btn" id="exportStatsCsv">Export CSV</button>
+        </div>
+        <div class="table-wrap"><table id="statsTable"></table></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Cross-Product Correlation Matrix (Q6)</div>
+              <div class="card-sub">Comparing Price Levels (inflated by trend) vs. MoM % Returns (true co-movement).</div>
+            </div>
+            <div class="controls">
+              <select id="corrDataset">
+                <option value="returns_2022_2026">Returns 2022–2026 (True)</option>
+                <option value="levels_2022_2026">Levels 2022–2026</option>
+                <option value="wholesale_returns_2022_2026">Wholesale Returns 2022–2026</option>
+                <option value="returns_full">Returns 2012–2026</option>
+                <option value="levels_full">Levels 2012–2026</option>
+              </select>
+              <select id="corrMethod">
+                <option value="pearson">Pearson r</option>
+                <option value="spearman">Spearman &rho;</option>
+              </select>
+            </div>
+          </div>
+          <div id="corrHeatmap"></div>
+          <p class="card-sub" style="margin-top:10px;"><strong>Insight:</strong> Middle distillates (Diesel, Jet A-1, Kerosene) move nearly in lockstep (Spearman &rho; = 0.89–0.90). Petrol diverged slightly during Apr–Nov 2026 due to tax waivers and the ±2.5% trigger band hold in May 2026.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Classical Seasonal Index Profile (Q2)</div>
+              <div class="card-sub">Multiplicative index (2022–2026): 1.00 = trend; &gt;1.00 = historically higher month.</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="seasonalChart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Annual Retail Summary Table (2012–2026)</div>
+            <div class="card-sub">Mean, min–max band, intra-year volatility (CV %), and revision counts per calendar year.</div>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="annualTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BUILD-UP & DRIVERS -->
+    <section class="tab-panel" id="tab-buildup">
+      <div class="topbar">
+        <div>
+          <h2>2026 Pump Price Build-Up &amp; Macro Drivers (Q7)</h2>
+          <p>Exact cost-plus decomposition extracted from official ERB Uniform Pump Price Build-Up PDFs (Jan–Oct 2026).</p>
+        </div>
+        <div class="controls">
+          <select id="buProduct">
+            <option value="Diesel">Diesel (LSG)</option>
+            <option value="Petrol">Unleaded Petrol</option>
+            <option value="Kerosene">Kerosene</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>Template Anomaly Flagged (Transparency Note):</strong> In ERB's published 2025–2026 PDF build-ups, certain intermediate sub-total labels (<em>Ex Fuel Depot</em>, <em>ERB Fees</em>, and <em>VAT</em>) occasionally appear transposed between the Petrol and Diesel columns, though the final <strong>Uniform Pump Price</strong> reconciles cleanly. Corrected component sums are displayed here.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Stacked Cost Components Across 2026 (ZMW/L)</div>
+              <div class="card-sub">Watch Excise Duty &amp; 16% VAT disappear Apr–Sep 2026, then Excise return in Oct 2026.</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="buChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Retail vs. Wholesale Margin &amp; Tax Spread (2022–2026)</div>
+              <div class="card-sub">Difference between final pump price and wholesale landed cost (ZMW/L).</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="spreadChart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Zambia Macroeconomic Context (2022–2026)</div>
+            <div class="card-sub">Bank of Zambia (BoZ), ZamStats, World Bank, and AfDB benchmark indicators.</div>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="macroTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: POLICY SIMULATOR -->
+    <section class="tab-panel" id="tab-policy">
+      <div class="topbar">
+        <div>
+          <h2>Pricing Frequency Policy Simulator (Q4)</h2>
+          <p>Quantitative 2022–2026 backtest comparing Zambia's Monthly Review against 3-Mo, 4-Mo, 6-Mo rolling windows and custom Deadband Triggers.</p>
+        </div>
+        <div class="controls">
+          <button class="btn active" id="polDieselBtn">Diesel (68% vol)</button>
+          <button class="btn" id="polPetrolBtn">Petrol (27% vol)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Rule Sandbox — Tune Custom Deadband Trigger</div>
+            <div class="card-sub">Adjust threshold % &amp; demand multiplier to see live stabilization fund exposure (using ERB 2023 daily litres).</div>
+          </div>
+          <div class="controls" style="gap:18px;">
+            <div class="slider-group">
+              <label><span>Custom Deadband Trigger</span><span id="dbVal">±5.0%</span></label>
+              <input type="range" id="dbSlider" min="1" max="15" step="0.5" value="5" />
+            </div>
+            <div class="slider-group">
+              <label><span>Demand Volume Factor</span><span id="volVal">1.00× (2023 base)</span></label>
+              <input type="range" id="volSlider" min="0.8" max="1.4" step="0.05" value="1.0" />
+            </div>
+          </div>
+        </div>
+        <div class="kpi-grid" id="polKpis" style="margin-bottom:14px;"></div>
+        <div class="chart-wrap" id="polChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Full Policy Comparison Matrix (2022–2026 Backtest)</div>
+            <div class="card-sub">Negative Peak Deficit = cumulative working capital required from Treasury/Stabilization Fund when pump price &lt; cost-recovery.</div>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="polTable"></table></div>
+      </div>
+
+      <div class="callout info">
+        <strong>Core Policy Recommendation:</strong> Do <em>not</em> replace the monthly review with unhedged 3-, 4-, or 6-month fixed prices — doing so requires <strong>K7.0B–K11.3B</strong> in peak stabilization buffers and produces worse cliff-edge jumps (up to 31.6% on Diesel under 3-month rolling!). Instead, adopt a <strong>Dual-Track Hybrid</strong>: (1) widen ERB's current <strong>±2.5% trigger band to ±5.0%–7.5%</strong> backed by a ring-fenced K1.0B–K1.5B stabilization buffer, and (2) add a <strong>published quarterly planning guidance band</strong> with transparent fiscal triggers + commodity/FX hedging by SOEs &amp; TAZAMA Open Access throughput expansion.
+      </div>
+    </section>
+
+    <!-- TAB 5: FORECAST STUDIO -->
+    <section class="tab-panel" id="tab-forecast">
+      <div class="topbar">
+        <div>
+          <h2>2027 Predictive Forecasting Studio</h2>
+          <p>Multi-model ensemble combining Damped Holt, Holt-Winters, Seasonal OLS, and Log-Linear AR(1) — weighted by 2026 out-of-sample RMSE.</p>
+        </div>
+        <div class="controls">
+          <select id="fcProduct">
+            <option value="Diesel">Diesel (LSG)</option>
+            <option value="Petrol">Unleaded Petrol</option>
+            <option value="Kerosene">Kerosene</option>
+            <option value="JetA1">Jet A-1</option>
+          </select>
+          <button class="btn" id="exportFcCsv">Export 2027 Forecast CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Stress-Test &amp; Model Fan Chart (2024–2027)</div>
+            <div class="card-sub">Simulate combined FX depreciation &amp; international oil shock (-20% to +35%) directly on the 2027 Ensemble curve.</div>
+          </div>
+          <div class="controls" style="gap:16px;">
+            <div class="slider-group">
+              <label><span>Custom 2027 Shock Stress</span><span id="shockVal">0% (Baseline)</span></label>
+              <input type="range" id="shockSlider" min="-20" max="35" step="1" value="0" />
+            </div>
+            <label class="toggle-chip on"><input type="checkbox" id="fcShowBands" checked style="display:none;" /><span class="dot" style="background:#d97706;"></span> 80% / 95% PI</label>
+            <label class="toggle-chip" id="fcAllModelsChip"><input type="checkbox" id="fcShowModels" style="display:none;" /><span class="dot" style="background:#7c3aed;"></span> All 4 Sub-Models</label>
+          </div>
+        </div>
+        <div class="kpi-grid" id="fcKpis" style="margin-bottom:14px;"></div>
+        <div class="chart-wrap" id="fcChart"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">2026 Out-of-Sample Backtest Accuracy</div>
+              <div class="card-sub">Trained on 2022–2025; tested blindly on all 12 months of 2026.</div>
+            </div>
+          </div>
+          <div class="table-wrap"><table id="btTable"></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">2027 Monthly Forecast Schedule (ZMW/L)</div>
+              <div class="card-sub">Baseline Ensemble, 80% Prediction Interval, and Shock Scenarios.</div>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:300px;"><table id="fcTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: REGIONAL & ECONOMY -->
+    <section class="tab-panel" id="tab-regional">
+      <div class="topbar">
+        <div>
+          <h2>SADC Regional Comparison &amp; Economic Impact (Q8–Q10)</h2>
+          <p>December 2026 retail fuel prices across Southern Africa plus ERB 2023 sectoral consumption vulnerability.</p>
+        </div>
+        <div class="controls">
+          <select id="regCurrency">
+            <option value="USD">USD / Litre</option>
+            <option value="ZMW">ZMW / Litre</option>
+          </select>
+          <input type="number" id="regFx" value="21.22" step="0.1" style="width:90px;" title="ZMW per USD rate" />
+          <select id="regSort">
+            <option value="diesel">Sort by Diesel</option>
+            <option value="petrol">Sort by Petrol</option>
+            <option value="country">Sort Alphabetically</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">SADC Retail Fuel Prices (Dec 2026)</div>
+              <div class="card-sub">Source: GlobalPetrolPrices &amp; ERB Zambia. Zambia highlighted in red.</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="sadcChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">ERB 2023 Sectoral Consumption Share (%)</div>
+              <div class="card-sub">Total 2023 national consumption: 1,627,406 MT (~5.45M litres/day white products).</div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="sectorChart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Most Affected Sectors &amp; Mitigation Playbook (Q9)</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Sector / Business</th><th>Primary Fuel</th><th>Exposure Mechanism</th><th>Mitigation &amp; Planning Strategy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mining &amp; Quarrying</strong></td><td>Diesel (32.8%), HFO (92.7%)</td><td>Heavy haulage, standby generators during hydro deficits, smelter furnaces.</td><td>USD-linked revenue natural hedge; long-term TAZAMA bulk contracts; solar/thermal hybrid power; fuel-efficiency telematics.</td></tr>
+              <tr><td><strong>Road Freight &amp; Logistics</strong></td><td>Diesel (Retail/Comm.)</td><td>Fuel is 30–45% of operating cost; contract rate lag squeezes margins.</td><td>Index haulage contracts with Fuel Adjustment Factors (FAF); GPS route optimization; backhaul consolidation; rail shift (TAZARA/ZRL).</td></tr>
+              <tr><td><strong>Agriculture &amp; Agro-Processing</strong></td><td>Diesel (Tractors, irrigation, mills)</td><td>Planting/harvesting coincides with seasonal fuel shifts; mealie-meal price pass-through.</td><td>Forward procurement before peak Q4/Q1 planting; solar water pumping; minimum-tillage conservation farming.</td></tr>
+              <tr><td><strong>Public Transit &amp; SMEs</strong></td><td>Petrol (95.9% retail), Diesel</td><td>Fare-setting lags, household purchasing power erosion, commuter backlash.</td><td>Digital fare adjustment tiers; fleet maintenance; staggered shift planning; LPG/solar transition for SME heat/backup.</td></tr>
+              <tr><td><strong>Aviation &amp; Tourism</strong></td><td>Jet A-1 (100% non-mining)</td><td>Jet A-1 jumped +55% in Apr 2026 ($169.92/bbl); ticket pricing competitiveness.</td><td>Dynamic fuel surcharges; tankering optimization across KKIA/Ndola/Livingstone hubs; multi-currency ticketing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="insight-card">
+          <h4>Short-Term Impact of Monthly Reviews (Q10)</h4>
+          <p>Immediate inflation pass-through via transport &amp; food distribution; tighter BoZ monetary stance (e.g., holding rate at 10.75% in late 2026 despite 6.4% headline inflation); cash-flow planning friction for SMEs; <strong>positive fiscal effect</strong> of eliminating subsidy arrears and fuel queues.</p>
+        </div>
+        <div class="insight-card">
+          <h4>Long-Term Impact of Monthly Reviews (Q10)</h4>
+          <p>Stronger public debt sustainability under IMF ECF targets; competitive private-sector OMC entry (51+ operators, 568+ retail sites as of Dec 2023); accelerated transition to TAZAMA Open Access pipeline efficiency, rail freight, solar backup, and cleaner energy adoption.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: DATA & AUDIT LOG -->
+    <section class="tab-panel" id="tab-data">
+      <div class="topbar">
+        <div>
+          <h2>Cleaned Data Explorer &amp; Quality Audit Log</h2>
+          <p>Full transparency into every source observation, mid-month duplicate deduplication, typo fix, and PDF append.</p>
+        </div>
+        <div class="controls">
+          <button class="btn active" id="dtRetailBtn">Retail (180)</button>
+          <button class="btn" id="dtWsBtn">Wholesale (178)</button>
+          <button class="btn" id="dtAuditBtn">Audit Log (22)</button>
+          <button class="btn btn-primary" id="dtExportBtn">Export Active CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="dtTitle">Cleaned Retail Pump Prices (2012–2026)</div>
+          <input type="text" id="dtSearch" placeholder="Filter by year/period/issue..." style="min-width:240px;" />
+        </div>
+        <div class="table-wrap" style="max-height:580px;"><table id="dtTable"></table></div>
+      </div>
+    </section>
+  </main>
+  
+  <div style="margin-top:4px;opacity:0.75;"></div>
+  
+  <style>
+  .site-footer {
+    text-align: center;
+    opacity: 0.75;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 20px 0;
+  }
+  </style>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="current-year">2026</span> Jehoram Mwila. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+    });
+  </script>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
